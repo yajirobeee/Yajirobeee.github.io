@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>MY NOVEL</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: sans-serif;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #0a0a0a;
+      padding: 25px;
+      text-align: center;
+      color: red;
+      font-size: 32px;
+      letter-spacing: 4px;
+      border-bottom: 1px solid red;
+      animation: fadeIn 1s ease;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: #141414;
+      margin: 15px 0;
+      padding: 20px;
+      border-left: 5px solid red;
+      transition: 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUp 0.6s forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+    .card:nth-child(4) { animation-delay: 0.8s; }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px red;
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 背景の光 */
+    .glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: red;
+      filter: blur(150px);
+      opacity: 0.2;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: move 6s infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes move {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to { transform: translate(-30%, -60%) scale(1.3); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<header>MY NOVEL</header>
+
+<div class="container">
+  <div class="card">第1話：始まり</div>
+  <div class="card">第2話：出会い</div>
+  <div class="card">第3話：戦い</div>
+  <div class="card">第4話：覚醒</div>
+</div>
+
+</body>
+</html>
